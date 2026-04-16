@@ -270,7 +270,7 @@ function ConversationTranscript({ messages }: { messages: ConversationMessage[] 
     if (playingTranslation !== null) return;
     setPlayingTranslation(index);
     try {
-      const res = await fetch("/api/elevenlabs/tts", {
+      const res = await fetch("/api/deepgram/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),

@@ -109,7 +109,7 @@ export function VocabClient({ defaultLevel }: { defaultLevel: number }) {
   async function playAudio(text: string) {
     setPlayingWord(text);
     try {
-      const res = await fetch("/api/elevenlabs/tts", {
+      const res = await fetch("/api/deepgram/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),

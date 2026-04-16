@@ -35,7 +35,8 @@ export function ConversationClient({ defaultLevel }: { defaultLevel: number }) {
 
   const topics = getTopicsForLevel(level);
 
-  const hasAgentId = !!process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID;
+  // Voice agent is always available — no per-user API key required
+  const hasVoiceAgent = true;
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -152,7 +153,7 @@ export function ConversationClient({ defaultLevel }: { defaultLevel: number }) {
   async function playMessage(text: string, index: number) {
     setPlayingId(index);
     try {
-      const res = await fetch("/api/elevenlabs/tts", {
+      const res = await fetch("/api/deepgram/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
@@ -275,7 +276,7 @@ export function ConversationClient({ defaultLevel }: { defaultLevel: number }) {
               </div>
               <p className="text-sm text-muted mb-4">{topic.description}</p>
               <div className="flex gap-2">
-                {hasAgentId && (
+                {hasVoiceAgent && (
                   <Button
                     size="sm"
                     variant="primary"
@@ -287,7 +288,7 @@ export function ConversationClient({ defaultLevel }: { defaultLevel: number }) {
                 )}
                 <Button
                   size="sm"
-                  variant={hasAgentId ? "secondary" : "primary"}
+                  variant={hasVoiceAgent ? "secondary" : "primary"}
                   onClick={() => startTextChat(topic)}
                   disabled={loading}
                 >
@@ -344,7 +345,7 @@ export function ConversationClient({ defaultLevel }: { defaultLevel: number }) {
           </p>
         </div>
         <div className="flex gap-2">
-          {hasAgentId && selectedTopic && (
+          {hasVoiceAgent && selectedTopic && (
             <Button
               variant="secondary"
               size="sm"

@@ -12,7 +12,7 @@ const isProtectedRoute = createRouteMatcher([
   "/api/vocab(.*)",
   "/api/pronunciation(.*)",
   "/api/conversation(.*)",
-  "/api/elevenlabs(.*)",
+  "/api/deepgram(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

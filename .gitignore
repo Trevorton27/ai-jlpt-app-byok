@@ -43,3 +43,6 @@ ai-jlpt-app-8a3eb0aa4afb.json
 next-env.d.ts
 
 /src/generated/prisma
+
+# clerk configuration (can include secrets)
+/.clerk/

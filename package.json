@@ -11,7 +11,7 @@
   "dependencies": {
     "@clerk/nextjs": "^7.0.4",
     "@clerk/themes": "^2.4.57",
-    "@elevenlabs/react": "^0.14.2",
+    "@deepgram/sdk": "^3.13.0",
     "@google-cloud/speech": "^7.3.0",
     "@prisma/client": "^6.19.2",
     "@vercel/analytics": "^2.0.1",

@@ -97,7 +97,7 @@ export function PronunciationClient({ defaultLevel }: { defaultLevel: number }) 
     if (!current) return;
     setPlaying(true);
     try {
-      const res = await fetch("/api/elevenlabs/tts", {
+      const res = await fetch("/api/deepgram/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: current.text }),
